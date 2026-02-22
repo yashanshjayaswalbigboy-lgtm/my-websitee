@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Happy Anniversary ❤️</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+        }
+
+        h1 {
+            margin-top: 80px;
+            font-size: 40px;
+            color: white;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 10px white; }
+            to { text-shadow: 0 0 25px red; }
+        }
+
+        .message {
+            font-size: 20px;
+            margin: 20px;
+            color: white;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            font-size: 18px;
+            background: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #ff4e50;
+            color: white;
+        }
+
+        #hiddenMessage {
+            display: none;
+            margin: 30px;
+            font-size: 22px;
+            color: white;
+        }
+
+        .photo {
+            width: 500px;
+            border-radius: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-10vh); }
+        }
+
+        footer {
+            margin-top: 50px;
+            padding: 20px;
+            font-size: 14px;
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Anniversary Mummy Papa ❤️</h1>
+
+    <p class="message">May your love grow for each other. 💕</p>
+
+    <!-- Add your parents' photo -->
+    <img src="parents.jpg" class="photo" alt="Parents Photo">
+
+    <br>
+    <button class="btn" onclick="showMessage()">Message 💌</button>
+
+    <div id="hiddenMessage">
+        Happy 26th Anniversary Mummy Papa❤️✨
+    </div>
+
+    <script>
+        function showMessage() {
+            document.getElementById("hiddenMessage").style.display = "block";
+        }
+
+        // Floating hearts
+        setInterval(() => {
+            let heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }, 400);
+    </script>
+
+</body>
+</html>
